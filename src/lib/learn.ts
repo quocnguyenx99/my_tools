@@ -1,5 +1,4 @@
-import path from "path";
-import { promises as fs } from "fs";
+import { kv } from "@vercel/kv";
 
 export type VocabItem = {
   word: string;
@@ -35,17 +34,35 @@ export function normalizeArray(input: unknown): VocabItem[] {
   return (input as unknown[]).map(toVocabItem).filter((x): x is VocabItem => x !== null);
 }
 
-export function learnDir() {
-  return path.join(process.cwd(), "public", "learn");
+// KV-based functions
+export async function getNextDayNumber(): Promise<number> {
+  const keys = await kv.keys("day-*");
+  let max = 0;
+  for (const key of keys) {
+    const n = parseDayNumber(key);
+    if (n && n > max) max = n;
+  }
+  return max + 1;
 }
 
-export async function ensureLearnDir() {
-  const dir = learnDir();
-  await fs.mkdir(dir, { recursive: true });
-  return dir;
+export async function saveDayFile(key: string, data: DayFile): Promise<void> {
+  await kv.set(key, JSON.stringify(data));
+}
+
+export async function getDayFile(key: string): Promise<DayFile | null> {
+  const data = await kv.get<string>(key);
+  return data ? JSON.parse(data) : null;
+}
+
+export async function listDayFiles(): Promise<string[]> {
+  return await kv.keys("day-*");
+}
+
+export async function deleteDayFile(key: string): Promise<void> {
+  await kv.del(key);
 }
 
 export function parseDayNumber(fileName: string) {
-  const m = fileName.match(/^day-(\d+)\.json$/i);
+  const m = fileName.match(/^day-(\d+)$/i);
   return m ? parseInt(m[1]!, 10) : null;
 }

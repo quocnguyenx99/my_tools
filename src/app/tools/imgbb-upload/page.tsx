@@ -26,6 +26,10 @@ const MAX_SIZE = 32 * 1024 * 1024; // 32MB
 const CONCURRENCY = 3;
 const ALBUM_URL = "https://ibb.co/album/N6Tp2J";
 
+// Hàm tạo ID đơn giản thay thế cho crypto.randomUUID để tránh lỗi TS/runtime
+const generateId = () =>
+  Math.random().toString(36).slice(2) + Date.now().toString(36);
+
 export default function ImgbbUploadPage() {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef<HTMLDivElement | null>(null);
@@ -41,7 +45,7 @@ export default function ImgbbUploadPage() {
       .filter((f) => f.size <= MAX_SIZE)
       .map((f) => ({
         file: f,
-        id: crypto.randomUUID(),
+        id: generateId(),
         name: f.name,
         size: f.size,
         status: "queued" as const,
@@ -98,12 +102,12 @@ export default function ImgbbUploadPage() {
 
   const queuedCount = useMemo(
     () => items.filter((i) => i.status === "queued").length,
-    [items]
+    [items],
   );
   // number of files currently uploading/processing
   const doneCount = useMemo(
     () => items.filter((i) => i.status === "done").length,
-    [items]
+    [items],
   );
 
   // Upload 1 file (XMLHttpRequest để có progress)
@@ -125,8 +129,8 @@ export default function ImgbbUploadPage() {
               prev.map((x) =>
                 x.id === item.id
                   ? { ...x, progress: pct, status: "uploading" }
-                  : x
-              )
+                  : x,
+              ),
             );
           }
         };
@@ -138,8 +142,8 @@ export default function ImgbbUploadPage() {
               prev.map((x) =>
                 x.id === item.id
                   ? { ...x, status: "processing", progress: 100 }
-                  : x
-              )
+                  : x,
+              ),
             );
           }
         };
@@ -163,7 +167,7 @@ export default function ImgbbUploadPage() {
                 },
               };
               setItems((prev) =>
-                prev.map((x) => (x.id === item.id ? updated : x))
+                prev.map((x) => (x.id === item.id ? updated : x)),
               );
               // toast success for single file
               try {
@@ -179,7 +183,7 @@ export default function ImgbbUploadPage() {
                 error: resp?.error || "Upload failed",
               };
               setItems((prev) =>
-                prev.map((x) => (x.id === item.id ? updated : x))
+                prev.map((x) => (x.id === item.id ? updated : x)),
               );
               resolve(updated);
             }
@@ -199,7 +203,7 @@ export default function ImgbbUploadPage() {
               error: errorMsg,
             };
             setItems((prev) =>
-              prev.map((x) => (x.id === item.id ? updated : x))
+              prev.map((x) => (x.id === item.id ? updated : x)),
             );
             resolve(updated);
           }
@@ -219,7 +223,7 @@ export default function ImgbbUploadPage() {
         xhr.send(form);
       });
     },
-    [toast]
+    [toast],
   );
 
   // Runner: giới hạn song song (CONCURRENCY)
@@ -253,7 +257,7 @@ export default function ImgbbUploadPage() {
           (i) =>
             i.status === "uploading" ||
             i.status === "processing" ||
-            i.status === "queued"
+            i.status === "queued",
         );
         if (!anyRunning) {
           clearInterval(timer);
@@ -384,12 +388,12 @@ export default function ImgbbUploadPage() {
                           it.status === "done"
                             ? "text-emerald-400"
                             : it.status === "error"
-                            ? "text-rose-400"
-                            : it.status === "processing"
-                            ? "text-amber-300"
-                            : it.status === "uploading"
-                            ? "text-blue-300"
-                            : "text-slate-300"
+                              ? "text-rose-400"
+                              : it.status === "processing"
+                                ? "text-amber-300"
+                                : it.status === "uploading"
+                                  ? "text-blue-300"
+                                  : "text-slate-300"
                         }
                       >
                         {it.status.toUpperCase()}

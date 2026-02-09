@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
+import { kv } from "@vercel/kv";
 
 export async function POST(req: NextRequest) {
   try {
@@ -18,12 +17,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
     }
 
-    // Lưu vào public/learn.json để client có thể fetch trực tiếp
-    const outPath = path.join(process.cwd(), "public", "learn.json");
-    await fs.writeFile(outPath, JSON.stringify(json, null, 2), "utf8");
+    // Lưu vào KV với key cố định
+    await kv.set("learn-data", JSON.stringify(json));
 
-    return NextResponse.json({ ok: true, path: "/learn.json" });
+    return NextResponse.json({ ok: true, message: "Data uploaded to KV" });
   } catch (e) {
+    console.error(e);
     return NextResponse.json({ ok: false, error: "Server error" }, { status: 500 });
   }
 }

@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "dateISO": "2025-08-27"
+  },
+  "items": [
+    {
+      "word": "reservation",
+      "pronunciation": "/ˌrezərˈveɪʃn/",
+      "meaningEn": "an arrangement to secure a seat/room",
+      "meaningVi": "đặt chỗ",
+      "synonyms": [
+        "booking",
+        "appointment"
+      ],
+      "example": "I’d like to make a hotel reservation for two nights."
+    },
+    {
+      "word": "itinerary",
+      "pronunciation": "/aɪˈtɪnəreri/",
+      "meaningEn": "a planned route or journey",
+      "meaningVi": "lịch trình chuyến đi",
+      "synonyms": [
+        "schedule",
+        "travel plan",
+        "agenda"
+      ],
+      "example": "The travel agent prepared an itinerary for us."
+    },
+    {
+      "word": "accommodation",
+      "pronunciation": "/əˌkɒməˈdeɪʃn/",
+      "meaningEn": "a place to stay",
+      "meaningVi": "chỗ ở",
+      "synonyms": [
+        "lodging",
+        "housing",
+        "room"
+      ],
+      "example": "The hotel provides accommodation for 200 guests."
+    },
+    {
+      "word": "check in",
+      "pronunciation": "/tʃek ɪn/",
+      "meaningEn": "register at a hotel/airport",
+      "meaningVi": "làm thủ tục nhận phòng",
+      "synonyms": [
+        "register",
+        "sign in"
+      ],
+      "example": "Please check in at the front desk before 2 p.m."
+    },
+    {
+      "word": "check out",
+      "pronunciation": "/tʃek aʊt/",
+      "meaningEn": "leave and pay for your room",
+      "meaningVi": "làm thủ tục trả phòng",
+      "synonyms": [
+        "depart",
+        "leave"
+      ],
+      "example": "Guests must check out by noon."
+    },
+    {
+      "word": "luggage",
+      "pronunciation": "/ˈlʌɡɪdʒ/",
+      "meaningEn": "bags and suitcases",
+      "meaningVi": "hành lý",
+      "synonyms": [
+        "baggage",
+        "suitcases"
+      ],
+      "example": "The airline lost my luggage at the airport."
+    },
+    {
+      "word": "fare",
+      "pronunciation": "/feər/",
+      "meaningEn": "the price of a bus/train/plane ticket",
+      "meaningVi": "tiền vé",
+      "synonyms": [
+        "ticket price",
+        "travel cost"
+      ],
+      "example": "The taxi fare from the airport is about $25."
+    },
+    {
+      "word": "destination",
+      "pronunciation": "/ˌdestɪˈneɪʃn/",
+      "meaningEn": "the place someone is going",
+      "meaningVi": "điểm đến",
+      "synonyms": [
+        "arrival point",
+        "end point"
+      ],
+      "example": "Paris is a popular tourist destination."
+    },
+    {
+      "word": "cancel",
+      "pronunciation": "/ˈkænsl/",
+      "meaningEn": "to decide something will not happen",
+      "meaningVi": "hủy",
+      "synonyms": [
+        "call off",
+        "withdraw"
+      ],
+      "example": "She had to cancel her flight due to illness."
+    },
+    {
+      "word": "confirm",
+      "pronunciation": "/kənˈfɜːm/",
+      "meaningEn": "to state that something is true",
+      "meaningVi": "xác nhận",
+      "synonyms": [
+        "verify",
+        "approve",
+        "validate"
+      ],
+      "example": "Please confirm your booking by email."
+    },
+    {
+      "word": "passport",
+      "pronunciation": "/ˈpɑːspɔːt/",
+      "meaningEn": "an official travel document",
+      "meaningVi": "hộ chiếu",
+      "synonyms": [
+        "travel document",
+        "ID"
+      ],
+      "example": "Don’t forget to bring your passport."
+    },
+    {
+      "word": "visa",
+      "pronunciation": "/ˈviːzə/",
+      "meaningEn": "an official document for entry",
+      "meaningVi": "thị thực",
+      "synonyms": [
+        "entry permit",
+        "travel authorization"
+      ],
+      "example": "He applied for a student visa."
+    },
+    {
+      "word": "amenities",
+      "pronunciation": "/əˈmenətiz/",
+      "meaningEn": "useful features of a hotel/place",
+      "meaningVi": "tiện nghi",
+      "synonyms": [
+        "facilities",
+        "conveniences"
+      ],
+      "example": "The hotel offers many amenities, including a gym."
+    },
+    {
+      "word": "delay",
+      "pronunciation": "/dɪˈleɪ/",
+      "meaningEn": "to make something late",
+      "meaningVi": "trì hoãn",
+      "synonyms": [
+        "postpone",
+        "put off",
+        "hold up"
+      ],
+      "example": "The flight was delayed due to bad weather."
+    },
+    {
+      "word": "complimentary",
+      "pronunciation": "/ˌkɒmplɪˈmentri/",
+      "meaningEn": "provided free of charge",
+      "meaningVi": "miễn phí (tặng kèm)",
+      "synonyms": [
+        "free",
+        "at no cost",
+        "courtesy"
+      ],
+      "example": "Guests receive a complimentary breakfast."
+    }
+  ]
+}

@@ -59,6 +59,48 @@ npm run dev
 
 Truy cập [http://localhost:3000](http://localhost:3000)
 
+## 🚀 Deploy lên Vercel
+
+### 1. Chuẩn bị Vercel KV (Redis)
+
+API learn sử dụng Vercel KV để lưu trữ data thay vì file system (vì Vercel serverless không hỗ trợ ghi file).
+
+**Nếu bạn CHƯA có Vercel KV:**
+```bash
+# Cài Vercel CLI (nếu chưa có)
+npm i -g vercel
+
+# Đăng nhập Vercel
+vercel login
+
+# Tạo KV database
+vercel kv:add
+```
+
+**Nếu bạn ĐÃ có Vercel KV rồi:**
+- Kiểm tra KV URL trong Vercel dashboard > Storage > KV
+- Đảm bảo environment variable `KV_URL` đã được set trong Project Settings
+
+**Bước 2:** Thêm/cập nhật environment variables
+- Vào Vercel dashboard > Project > Settings > Environment Variables
+- Đảm bảo có biến: `KV_URL` với giá trị từ KV database (ví dụ: `redis://...`)
+
+**Bước 3:** Deploy
+```bash
+vercel --prod
+```
+
+### 2. Sử dụng API Learn
+
+Sau khi setup KV, các API sau sẽ hoạt động:
+
+- `POST /api/learn/save-day` - Lưu ngày học mới
+- `GET /api/learn/get?day=day-1` - Lấy data ngày học
+- `GET /api/learn/list` - Liệt kê tất cả ngày học
+- `DELETE /api/learn/delete?day=day-1` - Xóa ngày học
+- `POST /api/learn/upload` - Upload file JSON
+- `GET /api/learn/data` - Lấy data từ KV
+
 ## ✨ Đóng góp
 
 - Fork repo, tạo branch mới và gửi pull request
